@@ -2,6 +2,8 @@
 
 My Wall is a public pinboard inspired by the early web. Anyone can share a note or photo without an account. The latest 50 posts appear newest first, and Supabase Realtime inserts update open tabs.
 
+[Open My Wall on Vercel](https://my-wall-ruby.vercel.app/)
+
 ## Run locally
 
 1. Install Node.js 22 or later and run `npm ci`.

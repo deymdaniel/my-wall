@@ -173,6 +173,7 @@ function Composer({ configured, onPost }: { configured: boolean; onPost: (post: 
   const [inputFocused, setInputFocused] = useState(false);
   const requestId = useRef<string | null>(null);
   const filePicker = useRef<HTMLInputElement>(null);
+  const photoButton = useRef<HTMLButtonElement>(null);
   const count = characterCount(message);
   const canShare = configured && !busy && count <= MESSAGE_LIMIT &&
     characterCount(photoAlt) <= ALT_LIMIT && (!!message.trim() || !!photo);
@@ -210,7 +211,7 @@ function Composer({ configured, onPost }: { configured: boolean; onPost: (post: 
     setPhoto(null);
     setPhotoAlt("");
     setPreview(null);
-    filePicker.current?.focus();
+    photoButton.current?.focus();
     setAnnouncement("Photo removed.");
   }
 
@@ -253,9 +254,8 @@ function Composer({ configured, onPost }: { configured: boolean; onPost: (post: 
 
   return (
     <section id="composer" className="composer" aria-labelledby="composer-heading">
-      <h2 id="composer-heading">Leave a note</h2>
+      <h2 id="composer-heading"><label htmlFor="wall-message">Leave a note</label></h2>
       <form onSubmit={submit} aria-busy={busy}>
-        <label htmlFor="wall-message" className="sr-only">Your note</label>
         <textarea
           id="wall-message"
           placeholder="What’s on your mind?"
@@ -302,18 +302,17 @@ function Composer({ configured, onPost }: { configured: boolean; onPost: (post: 
 
         {error && <p className="form-error" role="alert">{error}</p>}
         <div className="composer-actions">
-          <label className="photo-button">
+          <button
+            className="photo-button"
+            type="button"
+            ref={photoButton}
+            disabled={busy || !configured}
+            onClick={() => filePicker.current?.click()}
+          >
             <ImagePlus size={18} strokeWidth={1.65} aria-hidden="true" />
             {photo ? "Change photo" : "Add photo"}
-            <input
-              ref={filePicker}
-              type="file"
-              aria-label={photo ? "Change photo" : "Add photo"}
-              accept={PHOTO_FORMATS.join(",")}
-              disabled={busy || !configured}
-              onChange={selectPhoto}
-            />
-          </label>
+          </button>
+          <input ref={filePicker} type="file" accept={PHOTO_FORMATS.join(",")} onChange={selectPhoto} hidden />
           <div className="share-actions">
             <span className="char-count" data-over={count > MESSAGE_LIMIT} data-active={inputFocused} aria-hidden="true">
               {count}<span className="counter-divider">/</span>{MESSAGE_LIMIT}

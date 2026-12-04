@@ -11,8 +11,8 @@ export default async function Home() {
 
   return (
     <>
-      <a className="skip-link" href="#composer">Skip to composer</a>
       <header className="masthead">
+        <a className="skip-link" href="#composer">Skip to composer</a>
         <div className="wrap masthead-inner">
           <a className="wordmark" href="/" aria-label="My Wall home">
             <span className="brand-stamp"><Pin size={17} strokeWidth={1.7} /></span>
