@@ -259,6 +259,7 @@ img { display: block; max-width: 100%; }
 .posts { margin: 0; padding: 0; list-style: none; }
 .post {
   position: relative;
+  scroll-margin-block: 16px;
   padding: 20px 0;
   border-bottom: 1px solid var(--line);
 }

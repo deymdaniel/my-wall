@@ -109,6 +109,16 @@ export function Wall({ initialPosts, initialReadError, initialNow, configured }:
     setNow(Date.now());
   }
 
+  useEffect(() => {
+    if (!highlight) return;
+    const post = document.getElementById(`post-${highlight}`);
+    if (!post) return;
+    const bounds = post.getBoundingClientRect();
+    if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+      post.scrollIntoView({ block: bounds.height > window.innerHeight ? "start" : "nearest" });
+    }
+  }, [highlight]);
+
   return (
     <div className="wall-layout">
       <aside className="wall-guide" aria-labelledby="guide-title">
@@ -163,7 +173,6 @@ function Composer({ configured, onPost }: { configured: boolean; onPost: (post: 
   const [inputFocused, setInputFocused] = useState(false);
   const requestId = useRef<string | null>(null);
   const filePicker = useRef<HTMLInputElement>(null);
-  const input = useRef<HTMLTextAreaElement>(null);
   const count = characterCount(message);
   const canShare = configured && !busy && count <= MESSAGE_LIMIT &&
     characterCount(photoAlt) <= ALT_LIMIT && (!!message.trim() || !!photo);
@@ -235,7 +244,6 @@ function Composer({ configured, onPost }: { configured: boolean; onPost: (post: 
       setPhotoAlt("");
       setPreview(null);
       setAnnouncement("Your post is on the wall.");
-      input.current?.focus();
     } catch {
       setError("Your note couldn’t be shared. Check your connection and try again.");
     } finally {
@@ -250,7 +258,6 @@ function Composer({ configured, onPost }: { configured: boolean; onPost: (post: 
         <label htmlFor="wall-message" className="sr-only">Your note</label>
         <textarea
           id="wall-message"
-          ref={input}
           placeholder="What’s on your mind?"
           value={message}
           readOnly={busy}
@@ -326,7 +333,7 @@ function Composer({ configured, onPost }: { configured: boolean; onPost: (post: 
 function PostCard({ post, now, recent }: { post: Post; now: number; recent: boolean }) {
   const keeper = post.author_name === "Wall keeper";
   return (
-    <li className="post" data-recent={recent}>
+    <li id={`post-${post.id}`} className="post" data-recent={recent}>
       <article aria-label={`Post by ${post.author_name}`}>
         <div className="post-head">
           <span className="post-avatar" data-keeper={keeper} aria-hidden="true">

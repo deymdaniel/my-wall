@@ -18,8 +18,13 @@ export type Post = {
 
 export const characterCount = (value: string) => Array.from(value).length;
 
+function subsecondDigits(timestamp: string) {
+  return Number((timestamp.match(/\.(\d+)/)?.[1] ?? "").padEnd(6, "0"));
+}
+
 export function newestFirst(posts: Post[]) {
   return Array.from(new Map(posts.map((post) => [post.id, post])).values())
-    .sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id.localeCompare(a.id))
+    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at) ||
+      subsecondDigits(b.created_at) - subsecondDigits(a.created_at) || b.id.localeCompare(a.id))
     .slice(0, FEED_SIZE);
 }

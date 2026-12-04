@@ -1,0 +1,7 @@
+.env*
+.git
+.next
+.taste-skill
+.vercel
+node_modules
+submission
