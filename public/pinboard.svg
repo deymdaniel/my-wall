@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="602" height="338" viewBox="0 0 602 338" fill="none">
+  <defs>
+    <clipPath id="board"><rect x="1" y="1" width="600" height="336" rx="8"/></clipPath>
+    <clipPath id="landscape"><rect x="17" y="16" width="222" height="154"/></clipPath>
+    <pattern id="cork" width="43" height="35" patternUnits="userSpaceOnUse">
+      <path d="M3 7h2m16 7h2m11 13h2M6 29h1m8-9h1M38 4h1m-12 29h1m1-26h1m-21 6h1" stroke="#6D5235" stroke-opacity=".22" stroke-width=".85" stroke-linecap="round"/>
+      <path d="M8 4h1m5 27h1m22-13h2m-37 3h1m21 3h1m6-12h1" stroke="#fff8e6" stroke-opacity=".52" stroke-width="1.1" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="halftone" width="3.1" height="3.1" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".65" fill="#162d3d" opacity=".25"/>
+    </pattern>
+    <pattern id="rules" width="170" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 13.5h170" stroke="#8f9b8e" stroke-opacity=".46" stroke-width=".75"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="146%" height="153%">
+      <feDropShadow dx="1" dy="5" stdDeviation="4" flood-color="#4d3821" flood-opacity=".28"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#4d3821" flood-opacity=".26"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <g id="red-pin">
+      <ellipse cx="2.2" cy="3.8" rx="7" ry="5.9" fill="#4b2114" opacity=".23"/>
+      <path d="M0 2.7v6" stroke="#4f3b30" stroke-width="1.2" stroke-linecap="round"/>
+      <circle r="6.6" fill="#9c3e27"/>
+      <path d="M-3.5 1.1a3.7 3.7 0 0 1 4-4.5" stroke="#dc8d68" stroke-width="1.35" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#board)">
+    <rect width="602" height="338" fill="#d8c5a2"/>
+    <rect width="602" height="338" fill="url(#cork)"/>
+    <rect width="602" height="338" opacity=".27" filter="url(#grain)" style="mix-blend-mode:multiply"/>
+    <rect x="12.5" y="12.5" width="577" height="313" rx="3" stroke="#8b7354" stroke-opacity=".49" stroke-dasharray="1.5 3.4"/>
+
+    <g opacity=".62">
+      <path d="M38 41h13v13m-6-20v14H32m509 229h13v13m-6-20v14h-13" stroke="#817053" stroke-width="1"/>
+      <circle cx="70" cy="249" r="1.5" fill="#927456"/>
+      <circle cx="517" cy="52" r="1.25" fill="#927456"/>
+      <circle cx="549" cy="76" r="1.4" fill="#947e5e"/>
+      <circle cx="145" cy="290" r="1.5" fill="#947e5e"/>
+      <circle cx="328" cy="295" r="1.4" fill="#947e5e"/>
+    </g>
+
+    <g transform="translate(386 94) rotate(-11 72 68)">
+      <path d="M2 2h140v145l-9-2-7 2-9-2-8 3-11-2-11 1-9-2-9 1-7-1-9 2-7-2-8 1-8-2-8 2-10-2H2z" fill="#a8af87" filter="url(#shadow)"/>
+      <path d="M12 16h119v114H12z" stroke="#677356" stroke-opacity=".34" stroke-dasharray="2 2"/>
+      <path d="M105 35h13m-6-7v14m-5-11 10 9m-1-9-10 10" stroke="#657151" stroke-width="1.25" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(54 97) rotate(-11 93 79)">
+      <rect width="180" height="157" rx="1" fill="#f7f1d9" filter="url(#shadow)"/>
+      <rect x="8" y="26" width="163" height="112" fill="url(#rules)"/>
+      <path d="M29 17v126" stroke="#bb725b" stroke-opacity=".5" stroke-width=".9"/>
+      <g fill="#c3ab83" stroke="#a48b64" stroke-width=".55">
+        <circle cx="14" cy="38" r="3.8"/><circle cx="14" cy="78" r="3.8"/><circle cx="14" cy="118" r="3.8"/>
+      </g>
+      <g stroke="#645c4a" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M47 54c14-2 27-3 41-2m7 0 17-1m-64 16 25-1m8-1c14-1 26 0 38-1m-71 15 38-2m7 0 15-1m-59 15c13-1 24-2 40-2" stroke-width="1.7"/>
+        <path d="M45 110c9-8 17-12 18-6 1 3-2 7-1 8 1 1 12-7 16-6 1 1 1 3 0 5 6-2 12-4 18-3" stroke-width="1.4" opacity=".8"/>
+      </g>
+      <g transform="translate(76 9)"><use href="#red-pin"/></g>
+    </g>
+
+    <g transform="translate(180 42) rotate(-5 128 110)">
+      <rect width="256" height="222" rx="1" fill="#f7eed6" filter="url(#shadow)"/>
+      <g clip-path="url(#landscape)">
+        <rect x="17" y="16" width="222" height="154" fill="#8ba3a0"/>
+        <circle cx="179" cy="55" r="22" fill="#e9cc82"/>
+        <path d="M8 107 50 80l15 10 35-43 21 18 15-7 34 38 20-11 54 23v62H8z" fill="#566f72"/>
+        <path d="m63 92 37-45 21 18 15-7 14 15-18-3-15 4-8-9-12 5-9-4-12 19z" fill="#b2b9a0"/>
+        <path d="m15 115 33-19 24 11 35-20 29 15 27-14 33 20 32-4 13 13v55H15z" fill="#36585f"/>
+        <path d="M14 123c47-1 54-4 89-11 22-4 64 14 95 9l43-3v58H14z" fill="#809b92"/>
+        <path d="m15 141 26-7 28 3 25 3 27-4 37 2 31-4 26 2 25-5v41H15z" fill="#456e73"/>
+        <path d="M15 151c25-2 32-6 55-5 27 4 36 6 59 1 28-6 58 6 80 1 10-3 19-5 32-5v30H15z" fill="#2e555d"/>
+        <path d="M115 121c18 0 34 5 49 4m-14 8 43-1m-97 14h26m34 8 35-2m-150 8 30 1m124-40 28-1m-25 40 27-2M40 131l20-2" stroke="#c1c2a1" stroke-opacity=".78" stroke-width="1.05" stroke-linecap="round"/>
+        <path d="m20 134 4-22 5 12 4-34 6 40 6-19 5 23 6-11 6 17-42 8zm194 24 4-25 4 13 6-37 6 30 4-13 3 38z" fill="#27484f"/>
+        <rect x="17" y="16" width="222" height="154" fill="url(#halftone)"/>
+        <rect x="17" y="16" width="222" height="154" opacity=".24" filter="url(#grain)" style="mix-blend-mode:multiply"/>
+      </g>
+      <rect x="17.5" y="16.5" width="221" height="153" stroke="#243c43" stroke-opacity=".4"/>
+      <path d="M19 191c9-2 15-2 24-1m5-1 13-1m-41 9c16-1 24-2 35-1m5-1 19 1" stroke="#795e48" stroke-width="1.3" opacity=".68" stroke-linecap="round"/>
+      <path d="M197 187h42m-42 5h42m-42 5h42" stroke="#b9a98c" stroke-width=".75"/>
+      <g transform="translate(131 8)"><use href="#red-pin"/></g>
+    </g>
+
+    <g transform="translate(401 178) rotate(10 65 61)">
+      <path d="M0 0h132v120H0z" fill="#d9a384" filter="url(#shadow)"/>
+      <path d="M0 107c42 2 85-2 132-3v16H0z" fill="#c28b6e" opacity=".27"/>
+      <path d="M15 30c16-1 32-1 50-1m5 0 29-1m-84 13 35-1m7 0 32-1m-73 13 21-1m6 0 19-1" stroke="#714832" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
+      <path d="M20 78c11-10 16-8 15-2-1 8-7 14-10 11-4-4 8-18 16-16 4 1 2 9 1 11 5-5 11-7 14-5 3 2-2 7 4 6 4 0 10-4 14-6m-39 17c12-2 25-3 42-3" stroke="#714832" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(96 8)"><use href="#red-pin"/></g>
+    </g>
+
+    <rect width="602" height="338" opacity=".12" filter="url(#grain)" style="mix-blend-mode:multiply"/>
+  </g>
+  <rect x=".5" y=".5" width="601" height="337" rx="8" stroke="#a99470"/>
+</svg>
