@@ -15,18 +15,20 @@ export default async function Home() {
         <a className="skip-link" href="#composer">Skip to composer</a>
         <div className="wrap masthead-inner">
           <a className="wordmark" href="/" aria-label="My Wall home">
-            <span className="brand-stamp"><Pin size={17} strokeWidth={1.7} /></span>
+            <span className="brand-stamp" aria-hidden="true"><Pin size={16} strokeWidth={1.5} /></span>
             <span>My Wall</span>
           </a>
-          <a className="masthead-link" href="#latest">Latest posts <ArrowDown size={16} strokeWidth={1.6} /></a>
+          <a className="masthead-link" href="#latest">
+            Latest posts <ArrowDown size={16} strokeWidth={1.5} aria-hidden="true" />
+          </a>
         </div>
       </header>
 
       <main className="wrap">
         <section className="intro" aria-labelledby="wall-title" data-enter>
           <div className="intro-copy">
-            <h1 id="wall-title">My Wall<span>.</span></h1>
-            <p>A public pinboard for whatever’s on your mind. Leave a note, share a photo, or see what’s new.</p>
+            <h1 id="wall-title">My Wall</h1>
+            <p>A public pinboard for notes and photos</p>
           </div>
           <div className="intro-art">
             <Image src="/pinboard.svg" alt="" width={602} height={338} unoptimized preload />
@@ -42,8 +44,7 @@ export default async function Home() {
       </main>
 
       <footer className="wrap footer">
-        <span>My Wall</span>
-        <span>A web wall by Daniel Biacan</span>
+        <span>Made by Daniel Biacan</span>
       </footer>
     </>
   );

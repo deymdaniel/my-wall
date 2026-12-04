@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import { ArrowUpRight, ImagePlus, Pin, RotateCw, X } from "lucide-react";
+import { ImagePlus, Pin, RotateCw, X } from "lucide-react";
 import { createPublicClient, readFeed } from "@/lib/supabase";
 import {
   ALT_LIMIT, characterCount, MAX_PHOTO_BYTES, MESSAGE_LIMIT, newestFirst,
@@ -122,11 +122,8 @@ export function Wall({ initialPosts, initialReadError, initialNow, configured }:
   return (
     <div className="wall-layout">
       <aside className="wall-guide" aria-labelledby="guide-title">
-        <div className="guide-title">
-          <Pin size={18} strokeWidth={1.65} aria-hidden="true" />
-          <h2 id="guide-title">About this wall</h2>
-        </div>
-        <p>Anyone can post. Notes and photos are public, so only share what you’d pin up in a public place.</p>
+        <h2 id="guide-title">About this wall</h2>
+        <p>Posts are public. Anyone can share without an account.</p>
         <div className="wall-status" role="status">
           <span className="indicator" data-connection={connection} aria-hidden="true" />
           {connectionLabel[connection]}
@@ -145,7 +142,7 @@ export function Wall({ initialPosts, initialReadError, initialNow, configured }:
             <div className="feed-notice">
               <span>Couldn’t load the latest posts.</span>
               <button type="button" onClick={() => refreshFeed.current()}>
-                <RotateCw size={16} strokeWidth={1.6} /> Try again
+                <RotateCw size={16} strokeWidth={1.5} aria-hidden="true" /> Try again
               </button>
             </div>
           )}
@@ -253,12 +250,12 @@ function Composer({ configured, onPost }: { configured: boolean; onPost: (post: 
   }
 
   return (
-    <section id="composer" className="composer" aria-labelledby="composer-heading">
+    <section id="composer" className="composer" aria-labelledby="composer-heading" tabIndex={-1}>
       <h2 id="composer-heading"><label htmlFor="wall-message">Leave a note</label></h2>
       <form onSubmit={submit} aria-busy={busy}>
         <textarea
           id="wall-message"
-          placeholder="What’s on your mind?"
+          placeholder="A thought, a small win, a hello"
           value={message}
           readOnly={busy}
           aria-describedby={count > MESSAGE_LIMIT ? "message-over-limit" : "character-limit"}
@@ -295,7 +292,7 @@ function Composer({ configured, onPost }: { configured: boolean; onPost: (post: 
               />
             </div>
             <button type="button" className="remove-photo" aria-label="Remove photo" disabled={busy} onClick={removePhoto}>
-              <X size={18} strokeWidth={1.65} />
+              <X size={16} strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>
         )}
@@ -309,17 +306,16 @@ function Composer({ configured, onPost }: { configured: boolean; onPost: (post: 
             disabled={busy || !configured}
             onClick={() => filePicker.current?.click()}
           >
-            <ImagePlus size={18} strokeWidth={1.65} aria-hidden="true" />
+            <ImagePlus size={16} strokeWidth={1.5} aria-hidden="true" />
             {photo ? "Change photo" : "Add photo"}
           </button>
           <input ref={filePicker} type="file" accept={PHOTO_FORMATS.join(",")} onChange={selectPhoto} hidden />
           <div className="share-actions">
             <span className="char-count" data-over={count > MESSAGE_LIMIT} data-active={inputFocused} aria-hidden="true">
-              {count}<span className="counter-divider">/</span>{MESSAGE_LIMIT}
+              {count} / {MESSAGE_LIMIT}
             </span>
             <button className="share-button" type="submit" disabled={!canShare}>
               {busy ? "Sharing…" : "Share"}
-              <ArrowUpRight size={18} strokeWidth={1.7} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -330,28 +326,27 @@ function Composer({ configured, onPost }: { configured: boolean; onPost: (post: 
 }
 
 function PostCard({ post, now, recent }: { post: Post; now: number; recent: boolean }) {
-  const keeper = post.author_name === "Wall keeper";
   return (
     <li id={`post-${post.id}`} className="post" data-recent={recent}>
       <article aria-label={`Post by ${post.author_name}`}>
-        <div className="post-head">
-          <span className="post-avatar" data-keeper={keeper} aria-hidden="true">
-            <Pin size={18} strokeWidth={1.65} />
-          </span>
-          <h3>{post.author_name}</h3>
-          <time dateTime={post.created_at}>{getTimeLabel(post.created_at, now)}</time>
+        <Pin className="post-pin" size={16} strokeWidth={1.5} aria-hidden="true" />
+        <div className="post-body">
+          <header className="post-head">
+            <h3>{post.author_name}</h3>
+            <time dateTime={post.created_at}>{getTimeLabel(post.created_at, now)}</time>
+          </header>
+          {post.message && <p className="post-message" dir="auto">{post.message}</p>}
+          {post.photo_path && (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              className="post-photo"
+              src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${PHOTO_BUCKET}/${post.photo_path}`}
+              alt={post.photo_alt ?? `Photo shared by ${post.author_name}`}
+              loading="lazy"
+              decoding="async"
+            />
+          )}
         </div>
-        {post.message && <p className="post-message" dir="auto">{post.message}</p>}
-        {post.photo_path && (
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img
-            className="post-photo"
-            src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${PHOTO_BUCKET}/${post.photo_path}`}
-            alt={post.photo_alt ?? `Photo shared by ${post.author_name}`}
-            loading="lazy"
-            decoding="async"
-          />
-        )}
       </article>
     </li>
   );

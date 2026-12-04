@@ -5,16 +5,16 @@ import "./wall.css";
 
 export const metadata: Metadata = {
   title: "My Wall",
-  description: "A public pinboard for whatever’s on your mind. Leave a note, share a photo, or see what’s new.",
+  description: "A public pinboard for notes and photos. Anyone can share without an account.",
   openGraph: {
     title: "My Wall",
-    description: "A public pinboard for whatever’s on your mind.",
+    description: "A public pinboard for notes and photos.",
     type: "website",
   },
   other: { "page-type": "software", "site-kind": "software" },
 };
 
-export const viewport: Viewport = { themeColor: "#f4f0e6" };
+export const viewport: Viewport = { themeColor: "#f6f3eb" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
